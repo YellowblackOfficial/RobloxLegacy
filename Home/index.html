@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox - Home</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e3e3e3;
+    color: #333;
+}
+
+/* HEADER */
+.topbar {
+    height: 78px;
+    background: linear-gradient(#3b6da8, #24528a);
+    border-bottom: 3px solid #183e6b;
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+}
+
+.logo {
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px 13px;
+    border: 1px solid #174477;
+    background: linear-gradient(#5485bd, #32649d);
+    text-shadow: 1px 1px #183e6b;
+}
+
+.nav a:hover {
+    background: linear-gradient(#6d9bce, #4275ad);
+}
+
+/* PAGE */
+.page-title {
+    margin: 22px 25px 5px;
+    font-size: 24px;
+    color: #333;
+}
+
+.subtitle {
+    margin: 0 25px;
+    color: #666;
+    font-size: 12px;
+}
+
+/* WELCOME */
+.welcome {
+    margin: 18px 25px 5px;
+    padding: 14px;
+    background: white;
+    border: 1px solid #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.welcome b {
+    color: #245b94;
+}
+
+/* GAME CATALOG */
+.items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 25px;
+}
+
+.item {
+    width: 155px;
+    background: white;
+    border: 1px solid #aaa;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.product {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.item-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: #245b94;
+    text-align: center;
+}
+
+.play-button {
+    width: 100%;
+    padding: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    border: 1px solid #174477;
+    background: linear-gradient(#5485bd, #24528a);
+    cursor: pointer;
+}
+
+.play-button:hover {
+    background: linear-gradient(#6d9bce, #4275ad);
+}
+
+/* MESSAGE */
+.message {
+    margin: 0 25px;
+    padding: 10px;
+    display: none;
+    background: white;
+    border: 1px solid #aaa;
+    font-size: 13px;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 30px;
+    padding: 15px 25px;
+    background: #d5d5d5;
+    border-top: 1px solid #bbb;
+    color: #777;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media(max-width: 500px) {
+    .topbar {
+        padding: 0 10px;
+    }
+
+    .logo {
+        max-width: 100px;
+        height: 38px;
+    }
+
+    .nav a {
+        padding: 9px 7px;
+        font-size: 11px;
+    }
+
+    .item {
+        width: calc(50% - 6px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <img src="/logo.png" class="logo" alt="Roblox">
+
+    <nav class="nav">
+        <a href="/Home/">Home</a>
+        <a href="/">Catalog</a>
+        <a href="/Profile/">Profile</a>
+    </nav>
+
+</header>
+
+<h1 class="page-title">Games</h1>
+
+<p class="subtitle">
+Discover exciting places created by the Roblox community!
+</p>
+
+<div class="welcome">
+    <b>Welcome to Roblox!</b><br>
+    There are lots of amazing games waiting for you.
+    Choose a game below and start playing!
+</div>
+
+<h2 class="page-title" style="font-size:19px;">
+    Recommended Games
+</h2>
+
+<div class="message" id="message"></div>
+
+<main class="items" id="catalog">
+
+    <div class="item" data-game="Natural Disaster Survival">
+        <img src="/Game1.png" class="product" alt="Natural Disaster Survival">
+        <div class="item-name">Natural Disaster Survival</div>
+        <button class="play-button">Play</button>
+    </div>
+
+    <div class="item" data-game="Work at a Pizza Place">
+        <img src="/Game2.png" class="product" alt="Work at a Pizza Place">
+        <div class="item-name">Work at a Pizza Place</div>
+        <button class="play-button">Play</button>
+    </div>
+
+    <div class="item" data-game="Jailbreak">
+        <img src="/Game3.png" class="product" alt="Jailbreak">
+        <div class="item-name">Jailbreak</div>
+        <button class="play-button">Play</button>
+    </div>
+
+    <div class="item" data-game="Adopt Me!">
+        <img src="/Game4.png" class="product" alt="Adopt Me">
+        <div class="item-name">Adopt Me!</div>
+        <button class="play-button">Play</button>
+    </div>
+
+    <div class="item" data-game="Brookhaven">
+        <img src="/Game5.png" class="product" alt="Brookhaven">
+        <div class="item-name">Brookhaven</div>
+        <button class="play-button">Play</button>
+    </div>
+
+    <div class="item" data-game="Murder Mystery 2">
+        <img src="/Game6.png" class="product" alt="Murder Mystery 2">
+        <div class="item-name">Murder Mystery 2</div>
+        <button class="play-button">Play</button>
+    </div>
+
+    <div class="item" data-game="Tower of Hell">
+        <img src="/Game7.png" class="product" alt="Tower of Hell">
+        <div class="item-name">Tower of Hell</div>
+        <button class="play-button">Play</button>
+    </div>
+
+    <div class="item" data-game="MeepCity">
+        <img src="/Game8.png" class="product" alt="MeepCity">
+        <div class="item-name">MeepCity</div>
+        <button class="play-button">Play</button>
+    </div>
+
+</main>
+
+<footer class="footer">
+    Roblox © 2006-2026. All rights reserved.
+</footer>
+
+<script>
+
+/* PLAY SYSTEM */
+
+function playGame(element) {
+
+    const game = element.dataset.game;
+
+    // Local game routes
+    const gameRoutes = {
+        "Natural Disaster Survival": "/Games/NaturalDisaster/",
+        "Work at a Pizza Place": "/Games/PizzaPlace/",
+        "Jailbreak": "/Games/Jailbreak/",
+        "Adopt Me!": "/Games/AdoptMe/",
+        "Brookhaven": "/Games/Brookhaven/",
+        "Murder Mystery 2": "/Games/MurderMystery2/",
+        "Tower of Hell": "/Games/TowerOfHell/",
+        "MeepCity": "/Games/MeepCity/"
+    };
+
+    const route = gameRoutes[game];
+
+    if (route) {
+        window.location.href = route;
+    }
+
+}
+
+/* BUTTONS */
+
+document.querySelectorAll(".item").forEach(element => {
+
+    const button = element.querySelector(".play-button");
+
+    button.addEventListener("click", () => {
+        playGame(element);
+    });
+
+});
+
+/* RANDOMIZE GAMES */
+
+const catalog = document.getElementById("catalog");
+
+const items = Array.from(catalog.children);
+
+for (let i = items.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [items[i], items[j]] = [items[j], items[i]];
+
+}
+
+items.forEach(item => catalog.appendChild(item));
+
+</script>
+
+</body>
+</html>
