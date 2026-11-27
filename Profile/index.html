@@ -1,0 +1,915 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox - Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e3e3e3;
+    color: #333;
+}
+
+/* TOPBAR */
+.topbar {
+    height: 78px;
+    background: linear-gradient(#3b6da8, #24528a);
+    border-bottom: 3px solid #183e6b;
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+}
+
+.logo {
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px 13px;
+    border: 1px solid #174477;
+    background: linear-gradient(#5485bd, #32649d);
+    text-shadow: 1px 1px #183e6b;
+}
+
+.nav a:hover {
+    background: linear-gradient(#6d9bce, #4275ad);
+}
+
+/* LOGIN */
+.login-area {
+    display: none;
+    width: 380px;
+    max-width: calc(100% - 30px);
+    margin: 45px auto;
+    background: white;
+    border: 1px solid #aaa;
+}
+
+.section-header {
+    background: linear-gradient(#5485bd, #24528a);
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    border-bottom: 2px solid #183e6b;
+}
+
+.login-content {
+    padding: 20px;
+}
+
+.login-content p {
+    font-size: 13px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.login-content input {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #999;
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.classic-button {
+    margin-top: 15px;
+    padding: 9px 18px;
+    color: white;
+    font-weight: bold;
+    border: 1px solid #174477;
+    background: linear-gradient(#5485bd, #24528a);
+    cursor: pointer;
+}
+
+.error {
+    color: #b00000;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* PROFILE */
+.profile {
+    display: none;
+    padding: 25px;
+}
+
+.page-title {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 12px;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+/* PROFILE CARD */
+.profile-card {
+    background: white;
+    border: 1px solid #aaa;
+    padding: 15px;
+    text-align: center;
+    height: fit-content;
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    background: #eee;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+}
+
+.username {
+    font-size: 19px;
+    font-weight: bold;
+    color: #245b94;
+    overflow-wrap: anywhere;
+}
+
+.member-label {
+    color: #777;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.logout {
+    margin-top: 15px;
+    padding: 8px 12px;
+    background: #ddd;
+    border: 1px solid #aaa;
+    cursor: pointer;
+}
+
+/* MONEY */
+.money-card {
+    background: white;
+    border: 1px solid #aaa;
+    margin-top: 12px;
+    padding: 12px;
+}
+
+.money-title {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.money-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.money-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+/* DAILY REWARD */
+.daily-reward {
+    margin-top: 12px;
+    padding: 10px;
+    background: #edf4fb;
+    border: 1px solid #b5cce3;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.reward-title {
+    color: #245b94;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.reward-status {
+    color: #555;
+}
+
+/* RIGHT CONTENT */
+.right-content {
+    min-width: 0;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #aaa;
+    margin-bottom: 15px;
+}
+
+.panel-header {
+    padding: 11px 13px;
+    background: #eee;
+    border-bottom: 1px solid #bbb;
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+
+.panel-content {
+    padding: 15px;
+}
+
+/* INVENTORY */
+.inventory-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.inventory-item {
+    width: 125px;
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+    background: #fafafa;
+}
+
+.inventory-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.inventory-item-name {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 7px;
+    color: #245b94;
+}
+
+.item-price {
+    font-size: 11px;
+    margin-top: 5px;
+    color: #555;
+}
+
+.sell-button {
+    margin-top: 8px;
+    padding: 6px 12px;
+    background: linear-gradient(#5485bd, #24528a);
+    border: 1px solid #174477;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sell-button:hover {
+    background: linear-gradient(#6d9bce, #4275ad);
+}
+
+.empty-inventory {
+    color: #888;
+    font-size: 13px;
+    padding: 20px 0;
+    text-align: center;
+    width: 100%;
+}
+
+/* MESSAGE */
+.sell-message {
+    font-size: 12px;
+    margin-top: 12px;
+    color: #26732b;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 30px;
+    padding: 15px 25px;
+    background: #d5d5d5;
+    border-top: 1px solid #bbb;
+    color: #777;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* MOBILE */
+@media(max-width: 650px) {
+    .topbar {
+        padding: 0 10px;
+    }
+
+    .logo {
+        height: 38px;
+        max-width: 100px;
+    }
+
+    .nav a {
+        padding: 9px 7px;
+        font-size: 11px;
+    }
+
+    .profile {
+        padding: 15px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+
+    <img src="/logo.png" class="logo" alt="Roblox">
+
+    <nav class="nav">
+        <a href="/Home/">Home</a>
+        <a href="/">Catalog</a>
+        <a href="/Profile/">Profile</a>
+    </nav>
+
+</header>
+
+<!-- LOGIN -->
+<section class="login-area" id="login">
+
+    <div class="section-header">
+        Create Your Account
+    </div>
+
+    <div class="login-content">
+
+        <p>
+            Welcome to Roblox!
+            Enter your username to get started.
+        </p>
+
+        <label>Username</label>
+
+        <input
+            type="text"
+            id="usernameInput"
+            maxlength="20"
+            placeholder="Your username"
+        >
+
+        <button class="classic-button" onclick="registerUser()">
+            Sign Up
+        </button>
+
+        <div class="error" id="error"></div>
+
+    </div>
+
+</section>
+
+<!-- PROFILE -->
+<main class="profile" id="profile">
+
+    <h1 class="page-title">My Profile</h1>
+
+    <p class="subtitle">
+        Your Roblox profile and inventory.
+    </p>
+
+    <div class="profile-layout">
+
+        <!-- LEFT COLUMN -->
+        <aside>
+
+            <div class="profile-card">
+
+                <img
+                    class="avatar"
+                    src="/avatar.png"
+                    alt="Avatar"
+                    onerror="this.style.display='none'"
+                >
+
+                <div class="username" id="usernameDisplay"></div>
+
+                <div class="member-label">
+                    Roblox Account
+                </div>
+
+                <button class="logout" onclick="logout()">
+                    Switch Account
+                </button>
+
+            </div>
+
+            <!-- MONEY -->
+            <div class="money-card">
+
+                <div class="money-title">
+                    My Money
+                </div>
+
+                <div class="money-value">
+
+                    <img
+                        src="/money.png"
+                        class="money-icon"
+                        alt="Money"
+                        onerror="this.outerHTML='¤'"
+                    >
+
+                    <span id="moneyDisplay">0</span>
+
+                </div>
+
+                <div class="daily-reward">
+
+                    <div class="reward-title">
+                        Daily Reward
+                    </div>
+
+                    
+
+                    <div class="reward-status" id="rewardStatus">
+                        Checking...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- RIGHT CONTENT -->
+        <section class="right-content">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    About Me
+                </div>
+
+                <div class="panel-content">
+                    Welcome to my Roblox Profile!
+                </div>
+
+            </div>
+
+            <!-- INVENTORY -->
+            <div class="panel">
+
+                <div class="panel-header">
+                    My Inventory
+                </div>
+
+                <div class="panel-content">
+
+                    <div class="inventory-grid" id="inventory">
+                        <div class="empty-inventory">
+                            This user has no items.
+                        </div>
+                    </div>
+
+                    <div class="sell-message" id="sellMessage"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    Roblox © 2006-2026. All rights reserved.
+</footer>
+
+<script>
+
+/* CONFIG */
+const DAILY_REWARD = 45;
+const DAY = 24 * 60 * 60 * 1000;
+
+/* USER STORAGE */
+function getUserKey() {
+
+    return Object.keys(localStorage).find(key =>
+        key.startsWith("usertrader: ")
+    );
+
+}
+
+function getUsername() {
+
+    const key = getUserKey();
+
+    return key
+        ? key.substring("usertrader: ".length)
+        : null;
+
+}
+
+/* REGISTER */
+function registerUser() {
+
+    const username = document
+        .getElementById("usernameInput")
+        .value.trim();
+
+    const error = document.getElementById("error");
+
+    if (!username || username.length < 3) {
+        error.textContent =
+            "Username must have at least 3 characters.";
+        return;
+    }
+
+    if (getUserKey()) {
+        error.textContent =
+            "An account already exists.";
+        return;
+    }
+
+    localStorage.setItem(
+        "usertrader: " + username,
+        "true"
+    );
+
+    localStorage.setItem(
+        "usertrader:money:" + username,
+        "0"
+    );
+
+    localStorage.setItem(
+        "usertrader:inventory:" + username,
+        "[]"
+    );
+
+    localStorage.setItem(
+        "usertrader:lastreward:" + username,
+        "0"
+    );
+
+    checkAccount();
+
+}
+
+/* MONEY */
+function loadMoney() {
+
+    const username = getUsername();
+
+    if (!username) return;
+
+    const key = "usertrader:money:" + username;
+
+    if (localStorage.getItem(key) === null) {
+        localStorage.setItem(key, "0");
+    }
+
+    const money = Number(localStorage.getItem(key)) || 0;
+
+    document.getElementById("moneyDisplay").textContent =
+        money.toLocaleString("en-US");
+
+}
+
+/* DAILY REWARD */
+function dailyReward() {
+
+    const username = getUsername();
+
+    if (!username) return;
+
+    const moneyKey = "usertrader:money:" + username;
+    const rewardKey = "usertrader:lastreward:" + username;
+
+    const now = Date.now();
+
+    const lastReward =
+        Number(localStorage.getItem(rewardKey)) || 0;
+
+    const status = document.getElementById("rewardStatus");
+
+    if (lastReward === 0 || now - lastReward >= DAY) {
+
+        let money =
+            Number(localStorage.getItem(moneyKey)) || 0;
+
+        money += DAILY_REWARD;
+
+        localStorage.setItem(moneyKey, money);
+        localStorage.setItem(rewardKey, now);
+
+        status.textContent = "+45 Robux received!";
+
+        loadMoney();
+
+        return;
+    }
+
+    updateCountdown();
+
+}
+
+/* COUNTDOWN */
+function updateCountdown() {
+
+    const username = getUsername();
+
+    if (!username) return;
+
+    const rewardKey = "usertrader:lastreward:" + username;
+
+    const lastReward =
+        Number(localStorage.getItem(rewardKey)) || 0;
+
+    const remaining = DAY - (Date.now() - lastReward);
+
+    if (remaining <= 0) {
+        dailyReward();
+        return;
+    }
+
+    const hours = Math.floor(remaining / 3600000);
+
+    const minutes = Math.floor(
+        (remaining % 3600000) / 60000
+    );
+
+    const seconds = Math.floor(
+        (remaining % 60000) / 1000
+    );
+
+    document.getElementById("rewardStatus").textContent =
+        "Next reward in " +
+        hours + "h " +
+        minutes + "m " +
+        seconds + "s";
+
+}
+
+/* INVENTORY */
+function loadInventory() {
+
+    const username = getUsername();
+
+    if (!username) return;
+
+    const key = "usertrader:inventory:" + username;
+
+    let inventory = [];
+
+    try {
+
+        inventory = JSON.parse(
+            localStorage.getItem(key) || "[]"
+        );
+
+        if (!Array.isArray(inventory)) {
+            inventory = [];
+        }
+
+    } catch (error) {
+
+        inventory = [];
+
+    }
+
+    if (localStorage.getItem(key) === null) {
+        localStorage.setItem(key, "[]");
+    }
+
+    const container = document.getElementById("inventory");
+
+    container.innerHTML = "";
+
+    if (inventory.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-inventory">
+                This user has no items.
+            </div>
+        `;
+
+        return;
+    }
+
+    inventory.forEach((item, index) => {
+
+        const card = document.createElement("div");
+        card.className = "inventory-item";
+
+        const img = document.createElement("img");
+        img.src = item.image || "";
+        img.alt = item.name || "Item";
+
+        const name = document.createElement("div");
+        name.className = "inventory-item-name";
+        name.textContent = item.name || "Unknown Item";
+
+        const price = document.createElement("div");
+        price.className = "item-price";
+
+        const itemPrice = Number(item.price);
+
+        price.textContent =
+            Number.isSafeInteger(itemPrice) && itemPrice >= 0
+            ? itemPrice.toLocaleString("en-US") + " Robux"
+            : "Price unavailable";
+
+        const sell = document.createElement("button");
+        sell.className = "sell-button";
+        sell.textContent = "Sell";
+
+        sell.onclick = function() {
+            sellItem(index);
+        };
+
+        card.appendChild(img);
+        card.appendChild(name);
+        card.appendChild(price);
+        card.appendChild(sell);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+/* SELL ITEM */
+function sellItem(index) {
+
+    const username = getUsername();
+
+    if (!username) return;
+
+    const inventoryKey = "usertrader:inventory:" + username;
+    const moneyKey = "usertrader:money:" + username;
+
+    let inventory = [];
+
+    try {
+
+        inventory = JSON.parse(
+            localStorage.getItem(inventoryKey) || "[]"
+        );
+
+    } catch (error) {
+
+        return;
+
+    }
+
+    if (!Array.isArray(inventory) || !inventory[index]) {
+        return;
+    }
+
+    const item = inventory[index];
+    const refund = Number(item.price);
+
+    if (!Number.isSafeInteger(refund) || refund < 0) {
+
+        alert("This item cannot be sold because its price is invalid.");
+        return;
+
+    }
+
+    const confirmed = confirm(
+        "Sell " + (item.name || "this item") +
+        " for " + refund.toLocaleString("en-US") +
+        " Robux?"
+    );
+
+    if (!confirmed) return;
+
+    let balance = Number(localStorage.getItem(moneyKey)) || 0;
+
+    if (!Number.isSafeInteger(balance) ||
+        balance < 0 ||
+        balance + refund > Number.MAX_SAFE_INTEGER) {
+
+        alert("Could not update your balance.");
+        return;
+
+    }
+
+    /* ADD MONEY */
+    balance += refund;
+
+    /* REMOVE ITEM */
+    inventory.splice(index, 1);
+
+    /* SAVE */
+    localStorage.setItem(
+        inventoryKey,
+        JSON.stringify(inventory)
+    );
+
+    localStorage.setItem(
+        moneyKey,
+        String(balance)
+    );
+
+    /* UPDATE PAGE */
+    loadMoney();
+    loadInventory();
+
+    document.getElementById("sellMessage").textContent =
+        "Item sold! +" + refund.toLocaleString("en-US") +
+        " Robux received.";
+
+}
+
+/* CHECK ACCOUNT */
+function checkAccount() {
+
+    const username = getUsername();
+
+    if (!username) {
+
+        document.getElementById("login").style.display =
+            "block";
+
+        document.getElementById("profile").style.display =
+            "none";
+
+        return;
+    }
+
+    document.getElementById("login").style.display =
+        "none";
+
+    document.getElementById("profile").style.display =
+        "block";
+
+    document.getElementById("usernameDisplay").textContent =
+        username;
+
+    loadMoney();
+    loadInventory();
+    dailyReward();
+
+}
+
+/* LOGOUT */
+function logout() {
+
+    const key = getUserKey();
+
+    if (key) {
+        localStorage.removeItem(key);
+    }
+
+    checkAccount();
+
+}
+
+/* START */
+checkAccount();
+
+/* UPDATE COUNTDOWN */
+setInterval(() => {
+
+    if (getUsername()) {
+        updateCountdown();
+    }
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
