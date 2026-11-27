@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox - Catalog</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e3e3e3;
+    color: #333;
+}
+
+/* HEADER */
+.topbar {
+    height: 78px;
+    background: linear-gradient(#3b6da8, #24528a);
+    border-bottom: 3px solid #183e6b;
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+}
+
+.logo {
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px 13px;
+    border: 1px solid #174477;
+    background: linear-gradient(#5485bd, #32649d);
+    text-shadow: 1px 1px #183e6b;
+}
+
+.nav a:hover {
+    background: linear-gradient(#6d9bce, #4275ad);
+}
+
+/* PAGE */
+.page-title {
+    margin: 22px 25px 5px;
+    font-size: 24px;
+    color: #333;
+}
+
+.subtitle {
+    margin: 0 25px;
+    color: #666;
+    font-size: 12px;
+}
+
+/* BALANCE */
+.balance {
+    margin: 15px 25px 0;
+    padding: 10px;
+    background: white;
+    border: 1px solid #aaa;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.balance img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* CATALOG */
+.items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 25px;
+}
+
+.item {
+    width: 155px;
+    background: white;
+    border: 1px solid #aaa;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.product {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.item-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: #245b94;
+    text-align: center;
+}
+
+.price {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+}
+
+.price img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.buy-button {
+    width: 100%;
+    padding: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    border: 1px solid #174477;
+    background: linear-gradient(#5485bd, #24528a);
+    cursor: pointer;
+}
+
+.buy-button:hover {
+    background: linear-gradient(#6d9bce, #4275ad);
+}
+
+.buy-button:disabled {
+    background: #999;
+    border-color: #777;
+    cursor: not-allowed;
+}
+
+.message {
+    margin: 0 25px;
+    padding: 10px;
+    display: none;
+    background: white;
+    border: 1px solid #aaa;
+    font-size: 13px;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 30px;
+    padding: 15px 25px;
+    background: #d5d5d5;
+    border-top: 1px solid #bbb;
+    color: #777;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media(max-width: 500px) {
+    .topbar {
+        padding: 0 10px;
+    }
+
+    .logo {
+        max-width: 100px;
+        height: 38px;
+    }
+
+    .nav a {
+        padding: 9px 7px;
+        font-size: 11px;
+    }
+
+    .item {
+        width: calc(50% - 6px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <img src="/logo.png" class="logo" alt="Roblox">
+
+    <nav class="nav">
+        <a href="/Home/">Home</a>
+        <a href="/">Catalog</a>
+        <a href="/Profile/">Profile</a>
+    </nav>
+
+</header>
+
+<h1 class="page-title">Recommended</h1>
+
+<p class="subtitle">
+Buy items for your avatar!
+</p>
+
+<!-- BALANCE -->
+<div class="balance">
+
+    <img src="/money.png" alt="Money">
+
+    <span id="balanceDisplay">Loading...</span>
+
+</div>
+
+<div class="message" id="message"></div>
+
+<!-- CATALOG -->
+<main class="items" id="catalog">
+
+    <div class="item" data-item="Dominus Empyreus">
+        <img src="/item1.png" class="product" alt="Dominus">
+        <div class="item-name">Dominus Empyreus</div>
+
+        <div class="price">
+            <img src="/money.png" alt="">
+            <span class="price-value">Loading...</span>
+        </div>
+
+        <button class="buy-button" disabled>
+            Loading...
+        </button>
+    </div>
+
+    <div class="item" data-item="Valkyrie Helm">
+        <img src="/item2.png" class="product" alt="Valkyrie">
+        <div class="item-name">Valkyrie Helm</div>
+
+        <div class="price">
+            <img src="/money.png" alt="">
+            <span class="price-value">Loading...</span>
+        </div>
+
+        <button class="buy-button" disabled>
+            Loading...
+        </button>
+    </div>
+
+    <div class="item" data-item="Clockwork's Headphones">
+        <img src="/item3.png" class="product" alt="Clockwork">
+        <div class="item-name">Clockwork's Headphones</div>
+
+        <div class="price">
+            <img src="/money.png" alt="">
+            <span class="price-value">Loading...</span>
+        </div>
+
+        <button class="buy-button" disabled>
+            Loading...
+        </button>
+    </div>
+
+    <div class="item" data-item="Sparkle Time Fedora">
+        <img src="/item4.png" class="product" alt="Sparkle Time">
+        <div class="item-name">Sparkle Time Fedora</div>
+
+        <div class="price">
+            <img src="/money.png" alt="">
+            <span class="price-value">Loading...</span>
+        </div>
+
+        <button class="buy-button" disabled>
+            Loading...
+        </button>
+    </div>
+
+</main>
+
+<footer class="footer">
+    Roblox © 2006-2026. All rights reserved.
+</footer>
+
+<script>
+
+/* USER SYSTEM */
+
+function getUserKey() {
+
+    return Object.keys(localStorage).find(key =>
+        key.startsWith("usertrader: ")
+    );
+
+}
+
+function getUsername() {
+
+    const key = getUserKey();
+
+    return key
+        ? key.substring("usertrader: ".length)
+        : null;
+
+}
+
+/* STORAGE KEYS */
+
+function moneyKey(username) {
+    return "usertrader:money:" + username;
+}
+
+function inventoryKey(username) {
+    return "usertrader:inventory:" + username;
+}
+
+/* BALANCE */
+
+function getBalance() {
+
+    const username = getUsername();
+
+    if (!username) return null;
+
+    return Number(
+        localStorage.getItem(moneyKey(username))
+    ) || 0;
+
+}
+
+function updateBalance() {
+
+    const username = getUsername();
+
+    const display = document.getElementById("balanceDisplay");
+
+    if (!username) {
+
+        display.textContent = "Not logged in";
+
+        return;
+    }
+
+    display.textContent =
+        getBalance().toLocaleString("en-US");
+
+}
+
+/* MESSAGE */
+
+function showMessage(text) {
+
+    const message = document.getElementById("message");
+
+    message.textContent = text;
+
+    message.style.display = "block";
+
+    window.clearTimeout(showMessage.timeout);
+
+    showMessage.timeout = window.setTimeout(() => {
+        message.style.display = "none";
+    }, 4000);
+
+}
+
+/* INVENTORY */
+
+function getInventory(username) {
+
+    const key = inventoryKey(username);
+
+    try {
+
+        const inventory = JSON.parse(
+            localStorage.getItem(key) || "[]"
+        );
+
+        return Array.isArray(inventory) ? inventory : [];
+
+    } catch {
+
+        return [];
+
+    }
+
+}
+
+/* BUY ITEM */
+
+function buyItem(element) {
+
+    const username = getUsername();
+
+    if (!username) {
+
+        showMessage("Please create an account in your Profile first.");
+
+        return;
+    }
+
+    // Use the price captured when the API loaded this item.
+    const price = Number(element.dataset.price);
+
+    if (!Number.isSafeInteger(price) || price <= 0) {
+
+        showMessage("This item is currently unavailable.");
+
+        return;
+    }
+
+    const balance = getBalance();
+
+    if (balance < price) {
+
+        showMessage("You don't have enough Robux!");
+
+        return;
+    }
+
+    const name = element.dataset.item;
+
+    const image = element.querySelector(".product").getAttribute("src");
+
+    const inventory = getInventory(username);
+
+    // SAVE THE PURCHASED ITEM WITH ITS ORIGINAL PRICE
+    const purchasedItem = {
+
+        id: crypto.randomUUID(),
+
+        name: name,
+
+        image: image,
+
+        price: price,
+
+        purchasedAt: Date.now()
+
+    };
+
+    // ADD TO INVENTORY
+    inventory.push(purchasedItem);
+
+    localStorage.setItem(
+        inventoryKey(username),
+        JSON.stringify(inventory)
+    );
+
+    // DEDUCT MONEY
+    const newBalance = balance - price;
+
+    localStorage.setItem(
+        moneyKey(username),
+        String(newBalance)
+    );
+
+    updateBalance();
+
+    showMessage(name + " purchased successfully!");
+
+}
+
+/* ATTACH BUY BUTTONS */
+
+document.querySelectorAll(".item").forEach(element => {
+
+    const button = element.querySelector(".buy-button");
+
+    button.addEventListener("click", () => {
+        buyItem(element);
+    });
+
+});
+
+/* RANDOMIZE ITEMS */
+
+const catalog = document.getElementById("catalog");
+
+const items = Array.from(catalog.children);
+
+for (let i = items.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [items[i], items[j]] = [items[j], items[i]];
+
+}
+
+items.forEach(item => catalog.appendChild(item));
+
+/* LOAD ROLIMONS */
+
+async function loadRolimons() {
+
+    const elements = document.querySelectorAll(".item");
+
+    try {
+
+        const response = await fetch(
+            "https://rolicat.onrender.com/items/v2/itemdetails"
+        );
+
+        if (!response.ok) {
+            throw new Error("API unavailable");
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !data.items) {
+            throw new Error("Invalid API response");
+        }
+
+        elements.forEach(element => {
+
+            const name = element.dataset.item.toLowerCase();
+
+            const valueData = Object.values(data.items).find(
+                item =>
+                    typeof item[0] === "string" &&
+                    item[0].toLowerCase() === name
+            );
+
+            const priceElement =
+                element.querySelector(".price-value");
+
+            const button =
+                element.querySelector(".buy-button");
+
+            if (!valueData) {
+
+                priceElement.textContent = "Not found";
+
+                button.textContent = "Unavailable";
+
+                button.disabled = true;
+
+                delete element.dataset.price;
+
+                return;
+            }
+
+            const rap = Number(valueData[2]) || 0;
+
+            const value = Number(valueData[3]) || 0;
+
+            const finalValue = value > 0 ? value : rap;
+
+            if (finalValue > 0 && Number.isSafeInteger(finalValue)) {
+
+                // CURRENT API PRICE
+                priceElement.textContent =
+                    finalValue.toLocaleString("en-US");
+
+                // SNAPSHOT FOR THIS CATALOG DISPLAY
+                element.dataset.price = String(finalValue);
+
+                button.textContent = "Buy";
+
+                button.disabled = false;
+
+            } else {
+
+                priceElement.textContent = "Unvalued";
+
+                button.textContent = "Unavailable";
+
+                button.disabled = true;
+
+                delete element.dataset.price;
+
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error("Catalog error:", error);
+
+        elements.forEach(element => {
+
+            element.querySelector(".price-value").textContent =
+                "Unavailable";
+
+            const button = element.querySelector(".buy-button");
+
+            button.textContent = "Unavailable";
+
+            button.disabled = true;
+
+            delete element.dataset.price;
+
+        });
+
+    }
+
+}
+
+/* START */
+
+updateBalance();
+
+loadRolimons();
+
+/* UPDATE EVERY 5 MINUTES */
+
+setInterval(loadRolimons, 300000);
+
+</script>
+
+</body>
+</html>
